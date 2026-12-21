@@ -1,7 +1,7 @@
--- The mod's settings, in a "Left Tags" tab of the game's settings menu: whether the same tags
--- collapse into one, and a shortcut that turns it on and off. A shortcut is a set of keys held
--- together, like Cartomancer's: click its button, press the keys, and letting go of one saves
--- it. Escape clears it.
+-- The mod's settings, on the "Left Tags" page of the settings menu's "Andy's Mods" tab: whether
+-- the same tags collapse into one, and a shortcut that turns it on and off. A shortcut is a set
+-- of keys held together, like Cartomancer's: click its button, press the keys, and letting go of
+-- one saves it. Escape clears it.
 
 -- Skipped by a second copy of the mod (see left_tags.lua), which finds the settings loaded.
 if not LeftTags.settings then
@@ -181,12 +181,9 @@ if not LeftTags.settings then
     } }
   end
 
-  -- lovely.toml adds the tab to the game's settings menu. A second copy of the mod does too, so
-  -- it's only added once.
+  -- lovely.toml adds the page to the "Andy's Mods" tab of the game's settings menu (see
+  -- andys_mods.lua). A second copy of the mod does too, so it's only added once.
   function LeftTags.add_settings_tab(tabs)
-    for _, tab in ipairs(tabs) do
-      if tab.left_tags then return end
-    end
-    tabs[#tabs + 1] = { label = "Left Tags", tab_definition_function = settings_tab_contents, left_tags = true }
+    AndysMods.add_page(tabs, { key = "left_tags", label = "Left Tags", contents = settings_tab_contents })
   end
 end

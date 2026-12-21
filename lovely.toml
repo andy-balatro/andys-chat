@@ -1,10 +1,11 @@
 [manifest]
-version = "0.2.1"
+version = "0.3.0"
 priority = 0
 
 # Append the mod to the end of the game's main.lua. By then every game
 # function is defined, so the mod can wrap them.
-# andys_link.lua goes first (chat.lua uses AndysLink), then chat.lua, which
+# andys_mods.lua is the settings tab Andy's mods share. andys_link.lua goes
+# before chat.lua (chat.lua uses AndysLink), then chat.lua, which
 # defines the AndysChat table settings.lua uses.
 # left-tags/ is a copy of the Left Tags mod, which moves skip tags out from
 # under the chat. It skips itself if Left Tags is installed too.
@@ -12,9 +13,9 @@ priority = 0
 [patches.copy]
 target = "main.lua"
 position = "append"
-sources = ["andys_link.lua", "chat.lua", "settings.lua", "left-tags/left_tags.lua", "left-tags/settings.lua"]
+sources = ["andys_mods.lua", "andys_link.lua", "chat.lua", "settings.lua", "left-tags/left_tags.lua", "left-tags/settings.lua"]
 
-# Add the mod's tabs to the settings menu, the way Cartomancer adds its own.
+# Add the mod's pages to the "Andy's Mods" tab of the settings menu (see andys_mods.lua).
 [[patches]]
 [patches.pattern]
 target = "functions/UI_definitions.lua"
@@ -22,6 +23,6 @@ match_indent = true
 position = "before"
 pattern = '''local t = create_UIBox_generic_options({back_func = 'options',contents = {create_tabs('''
 payload = '''
-if AndysChat then tabs[#tabs+1] = AndysChat.settings_tab() end
+if AndysChat and AndysChat.add_settings_tab then AndysChat.add_settings_tab(tabs) end
 if LeftTags and LeftTags.add_settings_tab then LeftTags.add_settings_tab(tabs) end
 '''

@@ -1,7 +1,7 @@
--- The "Chat" tab of the game's settings menu (Options → Settings): the
--- channel, the panel's height, keyboard shortcuts for the streamer, and
--- linking the game for channel point redemptions.
--- A shortcut is a set of keys held together, like Cartomancer's: click its
+-- The "Chat" page of the "Andy's Mods" tab in the game's settings menu
+-- (Options → Settings): the channel, the panel's height, keyboard shortcuts
+-- for the streamer, and linking the game for channel point redemptions. A
+-- shortcut is a set of keys held together, like Cartomancer's: click its
 -- button, press the keys, and letting go of one saves it. Escape clears it.
 do
   local ACTIONS = {
@@ -282,8 +282,9 @@ do
     return { n = G.UIT.ROOT, config = { align = "cm", padding = 0.05, colour = G.C.CLEAR }, nodes = rows }
   end
 
-  -- lovely.toml adds this to the tabs of the game's settings menu.
-  function AndysChat.settings_tab()
-    return { label = "Chat", tab_definition_function = settings_tab_contents }
+  -- lovely.toml adds the page to the "Andy's Mods" tab of the game's settings menu (see
+  -- andys_mods.lua).
+  function AndysChat.add_settings_tab(tabs)
+    AndysMods.add_page(tabs, { key = "chat", label = "Chat", contents = settings_tab_contents })
   end
 end
